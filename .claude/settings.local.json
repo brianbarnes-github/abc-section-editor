@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/brian/**)",
+      "Bash(npm install:*)",
+      "Bash(NODE_ENV=production npx electron dist-electron/main.js)",
+      "Bash(npm run electron:build:*)",
+      "Bash(npm run dev:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

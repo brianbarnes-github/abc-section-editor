@@ -1,0 +1,50 @@
+{
+  "name": "abc-section-editor",
+  "version": "1.0.0",
+  "description": "ABC music notation section editor with drag-and-drop reordering",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && node electron/build.js",
+    "build:win": "npm run build && electron-builder --win --x64 --dir && node scripts/rename-build-folder.js",
+    "build:win-installer": "npm run build && electron-builder --win --x64",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:dev": "concurrently \"npm run dev\" \"node electron/build.js\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "node electron/build.js",
+    "dist": "npm run build && electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "abc",
+    "music",
+    "notation",
+    "editor"
+  ],
+  "author": "ABC Section Editor",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.2.1",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.9",
+    "typescript": "^5.9.2",
+    "vite": "^4.5.5",
+    "wait-on": "^8.0.4"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.2",
+    "@mui/material": "^7.3.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}
